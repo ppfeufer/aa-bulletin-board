@@ -36,6 +36,8 @@ ______________________________________________________________________
   - [Step 5: Set Up Permissions](#step-5-set-up-permissions)
 - [Permissions](#permissions)
 - [Changelog](#changelog)
+  - [3.2.2 - 2026-11-03](#322---2026-11-03)
+    - [Changed](#changed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -407,9 +409,22 @@ about the available permissions.
 | `basic_access`     | Can access the Bulletin Board | Grants read access to the bulletin board                                        |
 | `manage_bulletins` | Can manage bulletins          | Grants the right to edit and delete existing bulletins and create new bulletins |
 
+<!-- changelog:generated:start -->
+
 ## Changelog<a name="changelog"></a>
 
-See [CHANGELOG.md](https://github.com/ppfeufer/aa-bulletin-board/blob/master/CHANGELOG.md)
+### [3.2.2](https://github.com/ppfeufer/aa-bulletin-board/compare/v3.2.1...v3.2.2) - 2026-11-03<a name="322---2026-11-03"></a>
+
+#### Changed<a name="changed"></a>
+
+- Type hinting improved
+  - Move type hinting imports into an `if TYPE_CHECKING` block and into
+    `__lazy_modules__` for Python 3.15 later on
+- Translations updated
+
+See the [full changelog](https://github.com/ppfeufer/aa-bulletin-board/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 
