@@ -23,6 +23,7 @@ ______________________________________________________________________
 <!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=2 -->
 
 - [Before You Install This Module](#before-you-install-this-module)
+- [Requirements](#requirements)
 - [Installation](#installation)
   - [Step 1: Install the Package](#step-1-install-the-package)
   - [Step 2: Configure Alliance Auth](#step-2-configure-alliance-auth)
@@ -50,6 +51,25 @@ This app needs quite some configuration done before working properly. You need t
 modify your Apache/Nginx configuration as well as the global URL config of Alliance
 Auth. So please only install if you know what you're doing/feel comfortable to make
 these kinds of changes. For your own sanity, and mine :-)
+
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                                      | Version constraint |
+| ---------------------------------------------------------------- | ------------------ |
+| Python                                                           | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/)          | `>=5.2,<6`         |
+| [Django CKEditor 5](https://pypi.org/project/django-ckeditor-5/) | `>=0.2.19`         |
+| [Unidecode](https://pypi.org/project/unidecode/)                 | —                  |
+
+<!-- requirements:generated:end -->
 
 ## Installation<a name="installation"></a>
 
