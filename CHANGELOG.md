@@ -43,6 +43,16 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [3.2.3] - 2026-12-07
+
+### Changed
+
+- Translations updated
+
+### Removed
+
+- Support for Python 3.10 and 3.11
+
 ## [3.2.2] - 2026-11-03
 
 ### Changed
@@ -1241,6 +1251,7 @@ python manage.py migrate
 [3.2.0]: https://github.com/ppfeufer/aa-bulletin-board/compare/v3.1.1...v3.2.0 "v3.2.0"
 [3.2.1]: https://github.com/ppfeufer/aa-bulletin-board/compare/v3.2.0...v3.2.1 "v3.2.1"
 [3.2.2]: https://github.com/ppfeufer/aa-bulletin-board/compare/v3.2.1...v3.2.2 "v3.2.2"
-[in development]: https://github.com/ppfeufer/aa-bulletin-board/compare/v3.2.2...HEAD "In Development"
+[3.2.3]: https://github.com/ppfeufer/aa-bulletin-board/compare/v3.2.2...v3.2.3 "v3.2.3"
+[in development]: https://github.com/ppfeufer/aa-bulletin-board/compare/v3.2.3...HEAD "In Development"
 [keep a changelog]: https://keepachangelog.com/en/1.0.0/ "Keep a Changelog"
 [semantic versioning]: https://semver.org/spec/v2.0.0.html "Semantic Versioning"
