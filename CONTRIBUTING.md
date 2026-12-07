@@ -154,6 +154,10 @@ file for all available settings.
 - `make coverage` - Run the test suite with coverage
 - `make tox-tests` - Run the test suite with tox
 
+By default, `tox` runs the supported Python-version environments and the
+Alliance Auth development environment. Use `tox -e allianceauth-latest` to
+test the latest release with the current Python interpreter.
+
 ### Code Formatting and Linting<a name="code-formatting-and-linting"></a>
 
 #### Python<a name="python"></a>
