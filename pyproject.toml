@@ -107,10 +107,29 @@ messages_control.disable = [
     "wrong-import-position",
 ]
 
+[tool.coverage]
+run.source = [ "aa_bulletin_board" ]
+run.branch = true
+report.omit = [
+    "*/migrations/*",
+    "*/scripts/*",
+    "*/tests.py",
+    "*/tests/*",
+    "doc/*",
+    "setup.py",
+]
+report.exclude_lines = [
+    "if __name__ == .__main__.:",
+    "if self.debug:",
+    "pragma: no cover",
+    "raise NotImplementedError",
+]
+report.ignore_errors = true
+
 [tool.tox]
 requires = [ "tox>=4.67.21" ]
 env_list = [
-    { prefix = "py3", start = 12, stop = 14 }, # Supported Python versions: 3.12, 3.13, 3.14
+    { prefix = "py3", start = 12, stop = 14 },
     "allianceauth-development",
 ]
 env.allianceauth-development.description = "Test against the latest development version of Alliance Auth"
