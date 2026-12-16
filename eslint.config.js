@@ -1,9 +1,9 @@
-import globals from 'globals'; // Import the globals package
-import js from '@eslint/js'; // Import the ESLint JavaScript configuration
-import {defineConfig} from 'eslint/config'; // Import the defineConfig function from ESLint
-import stylistic from '@stylistic/eslint-plugin'; // Import the Stylistic ESLint plugin
+const globals = require('globals'); // Import the globals package
+const js = require('@eslint/js'); // Import the ESLint JavaScript configuration
+const {defineConfig} = require('eslint/config'); // Import the defineConfig function from ESLint
+const stylistic = require('@stylistic/eslint-plugin'); // Import the Stylistic ESLint plugin
 
-export default defineConfig([
+module.exports = defineConfig([
     {
         plugins: {
             '@stylistic': stylistic
