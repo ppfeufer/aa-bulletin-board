@@ -8,13 +8,15 @@ import logging
 import sys
 import typing
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Bulletin Board
 from aa_bulletin_board import __title__
 from aa_bulletin_board.providers.applogger import AppLogger
-from aa_bulletin_board.tests import BaseTestCase
 
 
-class TestAppLogger(BaseTestCase):
+class TestAppLogger(NoSocketsTestCase):
     """
     Test the AppLogger provider.
     """

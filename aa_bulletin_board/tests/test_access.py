@@ -13,16 +13,16 @@ from django.urls import reverse
 
 # Alliance Auth
 from allianceauth.groupmanagement.models import Group
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Bulletin Board
 from aa_bulletin_board.models import Bulletin
-from aa_bulletin_board.tests import BaseTestCase
 from aa_bulletin_board.tests.utils import create_fake_user, random_id
 
 fake = Faker()
 
 
-class TestAccess(BaseTestCase):
+class TestAccess(NoSocketsTestCase):
     """
     Test access to the module
     """
