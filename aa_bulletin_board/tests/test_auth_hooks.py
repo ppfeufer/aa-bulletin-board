@@ -11,12 +11,14 @@ from http import HTTPStatus
 # Django
 from django.urls import reverse
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA Bulletin Board
-from aa_bulletin_board.tests import BaseTestCase
 from aa_bulletin_board.tests.utils import create_fake_user, random_id
 
 
-class TestHooks(BaseTestCase):
+class TestHooks(NoSocketsTestCase):
     """
     Test the app hook into allianceauth
     """
