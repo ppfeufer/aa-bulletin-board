@@ -70,6 +70,7 @@ sections = [
     "STDLIB",
     "THIRDPARTY",
     "DJANGO",
+    "ESI",
     "ALLIANCEAUTH",
     "CKEDITOR",
     "FIRSTPARTY",
@@ -81,9 +82,11 @@ import_heading_firstparty = "AA Bulletin Board"
 import_heading_allianceauth = "Alliance Auth"
 import_heading_ckeditor = "CKEditor"
 import_heading_django = "Django"
-known_allianceauth = [ "allianceauth", "esi" ]
+import_heading_esi = "Django ESI"
+known_allianceauth = [ "allianceauth" ]
 known_ckeditor = [ "django_ckeditor_5" ]
 known_django = [ "django" ]
+known_esi = [ "esi" ]
 
 [tool.flake8]
 exclude = [ ".git", "*migrations*", ".tox", "dist", "htmlcov" ]
