@@ -43,6 +43,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Stored XSS risk when saved bulletin content is displayed
+
 ## [3.2.3] - 2026-12-07
 
 ### Changed
