@@ -311,6 +311,29 @@ class TestBulletins(BaseTestCase):
         self.assertTrue(expr=form.is_valid())
         self.assertEqual(first=form.cleaned_data["content"], second=cleaned_message)
 
+    def test_string_cleanup_rejects_stored_xss_payloads(self) -> None:
+        """
+        Test that disallowed elements, attributes and protocols are removed.
+        """
+
+        dirty_message = (
+            '<img src="x" onerror="alert(1)">'
+            '<a href="javascript:alert(1)" onclick="alert(2)">Link</a>'
+            '<iframe src="https://example.com"></iframe>'
+            '<svg onload="alert(3)"></svg>'
+            '<p style="color:red" onclick="alert(4)">Safe text</p>'
+        )
+
+        cleaned_message = string_cleanup(string=dirty_message)
+
+        self.assertNotIn("onerror", cleaned_message)
+        self.assertNotIn("onclick", cleaned_message)
+        self.assertNotIn("javascript:", cleaned_message)
+        self.assertNotIn("iframe", cleaned_message)
+        self.assertNotIn("svg", cleaned_message)
+        self.assertNotIn("style=", cleaned_message)
+        self.assertIn("Safe text", cleaned_message)
+
     def test_type_checking_block_imports_wsgi_and_http_types_when_enabled(self) -> None:
         """
         Ensure that when typing.TYPE_CHECKING is True at import time the
