@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: AA Bulletin Board\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-bulletin-board/\n"
 "POT-Creation-Date: 2026-12-07 10:31+0100\n"
-"PO-Revision-Date: 2026-09-20 17:54+0000\n"
+"PO-Revision-Date: 2026-12-26 10:48+0000\n"
 "Last-Translator: s0k0l -_- <salarysalo@gmail.com>\n"
 "Language-Team: Ukrainian <https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-bulletin-board/uk/>\n"
 "Language: uk\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=n==1 ? 3 : (n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.9.1\n"
+"X-Generator: Weblate 2026.12.2\n"
 
 #: aa_bulletin_board/__init__.py:10
 #: aa_bulletin_board/templates/aa_bulletin_board/base.html:6
@@ -39,7 +39,7 @@ msgstr "Ти забув контент!"
 
 #: aa_bulletin_board/models.py:75
 msgid "Can access this app"
-msgstr "Має доступ до цього додатку"
+msgstr "Є доступ до цього додатку"
 
 #: aa_bulletin_board/models.py:76
 msgid "Can manage (add/change/remove) bulletins"
