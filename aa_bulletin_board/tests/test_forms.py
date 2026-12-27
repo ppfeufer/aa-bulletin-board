@@ -35,8 +35,8 @@ class TestSpecialModelChoiceIterator(NoSocketsTestCase):
 
         choices = list(iterator)
 
-        self.assertIn((group1.pk, str(group1)), choices)
-        self.assertIn((group2.pk, str(group2)), choices)
+        self.assertIn(member=(group1.pk, str(group1)), container=choices)
+        self.assertIn(member=(group2.pk, str(group2)), container=choices)
 
     def test_includes_empty_label_if_set(self):
         """
@@ -52,7 +52,7 @@ class TestSpecialModelChoiceIterator(NoSocketsTestCase):
 
         choices = list(iterator)
 
-        self.assertIn(("", "Select a group"), choices)
+        self.assertIn(member=("", "Select a group"), container=choices)
 
     def test_type_checking_block_imports_names_when_enabled(self):
         """
@@ -73,7 +73,7 @@ class TestSpecialModelChoiceIterator(NoSocketsTestCase):
             from django.forms.models import ModelChoiceIteratorValue  # noqa: F401
         except Exception:
             self.skipTest(
-                "Django ModelChoiceIteratorValue unavailable in this environment"
+                reason="Django ModelChoiceIteratorValue unavailable in this environment"
             )
 
         module_name = "aa_bulletin_board.forms"
@@ -90,10 +90,10 @@ class TestSpecialModelChoiceIterator(NoSocketsTestCase):
             proxy.TYPE_CHECKING = True
             sys.modules["typing"] = proxy
 
-            mod = importlib.import_module(module_name)
+            mod = importlib.import_module(name=module_name)
 
-            self.assertTrue(hasattr(mod, "Iterator"))
-            self.assertTrue(hasattr(mod, "ModelChoiceIteratorValue"))
+            self.assertTrue(expr=hasattr(mod, "Iterator"))
+            self.assertTrue(expr=hasattr(mod, "ModelChoiceIteratorValue"))
         finally:
             if orig_typing is not None:
                 sys.modules["typing"] = orig_typing
@@ -132,10 +132,10 @@ class TestSpecialModelChoiceIterator(NoSocketsTestCase):
             proxy.TYPE_CHECKING = False
             sys.modules["typing"] = proxy
 
-            mod = importlib.import_module(module_name)
+            mod = importlib.import_module(name=module_name)
 
-            self.assertFalse(hasattr(mod, "Iterator"))
-            self.assertFalse(hasattr(mod, "ModelChoiceIteratorValue"))
+            self.assertFalse(expr=hasattr(mod, "Iterator"))
+            self.assertFalse(expr=hasattr(mod, "ModelChoiceIteratorValue"))
         finally:
             if orig_typing is not None:
                 sys.modules["typing"] = orig_typing
@@ -165,7 +165,7 @@ class TestSpecialModelMultipleChoiceField(NoSocketsTestCase):
         group2 = Group.objects.create(name="Group 2")
         field.queryset = Group.objects.all()
 
-        self.assertEqual(list(field.queryset), [group1, group2])
+        self.assertEqual(first=list(field.queryset), second=[group1, group2])
 
     def test_updates_widget_choices_when_queryset_is_set(self):
         """
@@ -180,8 +180,14 @@ class TestSpecialModelMultipleChoiceField(NoSocketsTestCase):
         group2 = Group.objects.create(name="Group 2")
         field.queryset = Group.objects.all()
 
-        self.assertIn((group1.pk, str(group1)), field.widget.choices)
-        self.assertIn((group2.pk, str(group2)), field.widget.choices)
+        self.assertIn(
+            member=(group1.pk, str(group1)),
+            container=field.widget.choices,
+        )
+        self.assertIn(
+            member=(group2.pk, str(group2)),
+            container=field.widget.choices,
+        )
 
     def test_handles_empty_queryset(self):
         """
@@ -193,8 +199,8 @@ class TestSpecialModelMultipleChoiceField(NoSocketsTestCase):
 
         field = SpecialModelMultipleChoiceField(queryset=Group.objects.none())
 
-        self.assertEqual(list(field.queryset), [])
-        self.assertEqual(list(field.widget.choices), [])
+        self.assertEqual(first=list(field.queryset), second=[])
+        self.assertEqual(first=list(field.widget.choices), second=[])
 
 
 class TestBulletinForm(NoSocketsTestCase):
@@ -219,7 +225,7 @@ class TestBulletinForm(NoSocketsTestCase):
         }
         form = BulletinForm(data=form_data, groups_queryset=Group.objects.all())
 
-        self.assertTrue(form.is_valid())
+        self.assertTrue(expr=form.is_valid())
 
     def test_invalid_form_without_title(self):
         """
@@ -235,8 +241,8 @@ class TestBulletinForm(NoSocketsTestCase):
         }
         form = BulletinForm(data=form_data)
 
-        self.assertFalse(form.is_valid())
-        self.assertIn("title", form.errors)
+        self.assertFalse(expr=form.is_valid())
+        self.assertIn(member="title", container=form.errors)
 
     def test_clean_raises_validation_error_for_empty_content(self):
         """
@@ -252,8 +258,8 @@ class TestBulletinForm(NoSocketsTestCase):
         }
         form = BulletinForm(data=form_data)
 
-        self.assertFalse(form.is_valid())
-        self.assertIn("content", form.errors)
+        self.assertFalse(expr=form.is_valid())
+        self.assertIn(member="content", container=form.errors)
 
     def test_clean_content_strips_unwanted_characters(self):
         """
@@ -270,4 +276,7 @@ class TestBulletinForm(NoSocketsTestCase):
         form = BulletinForm(data=form_data)
         form.is_valid()
 
-        self.assertEqual(form.cleaned_data["content"], "<p>Test content</p>")
+        self.assertEqual(
+            first=form.cleaned_data["content"],
+            second="<p>Test content</p>",
+        )

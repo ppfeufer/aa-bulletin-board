@@ -11,7 +11,7 @@ import unidecode
 # Django
 from django.db import models, transaction
 from django.utils.text import slugify
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 
 # Alliance Auth
 from allianceauth.authentication.models import User

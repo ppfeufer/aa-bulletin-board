@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Bulletin Board\n"
 "Report-Msgid-Bugs-To: https://weblate.ppfeufer.de/projects/alliance-auth-apps/aa-bulletin-board/\n"
-"POT-Creation-Date: 2026-12-07 10:31+0100\n"
+"POT-Creation-Date: 2026-12-27 14:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -138,29 +138,29 @@ msgstr ""
 msgid "Join our team of translators!"
 msgstr ""
 
-#: aa_bulletin_board/views.py:107
+#: aa_bulletin_board/views.py:113
 #, python-brace-format
 msgid "Bulletin \"{bulletin_title}\" created."
 msgstr ""
 
-#: aa_bulletin_board/views.py:158
+#: aa_bulletin_board/views.py:173
 msgid "The bulletin you are looking for does either not exist, or you don't have access to it."
 msgstr ""
 
-#: aa_bulletin_board/views.py:189
+#: aa_bulletin_board/views.py:209
 msgid "The bulletin you are trying to edit does not exist."
 msgstr ""
 
-#: aa_bulletin_board/views.py:217
+#: aa_bulletin_board/views.py:237
 #, python-brace-format
 msgid "Bulletin \"{bulletin_title}\" updated."
 msgstr ""
 
-#: aa_bulletin_board/views.py:254
+#: aa_bulletin_board/views.py:281
 #, python-brace-format
 msgid "Bulletin \"{bulletin_title}\" deleted."
 msgstr ""
 
-#: aa_bulletin_board/views.py:265
+#: aa_bulletin_board/views.py:296
 msgid "The bulletin you are trying to delete does not exist."
 msgstr ""

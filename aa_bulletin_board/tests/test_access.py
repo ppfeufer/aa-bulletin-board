@@ -122,7 +122,7 @@ class TestAccess(NoSocketsTestCase):
         res = self.client.get(path=reverse(viewname="aa_bulletin_board:dashboard"))
 
         # then
-        self.assertIsNot(expr1=res.status_code, expr2=HTTPStatus.OK)
+        self.assertEqual(first=res.status_code, second=HTTPStatus.FORBIDDEN)
 
     def test_should_not_show_bulletin(self) -> None:
         """
@@ -149,7 +149,7 @@ class TestAccess(NoSocketsTestCase):
         )
 
         # then
-        self.assertIsNot(expr1=res.status_code, expr2=HTTPStatus.OK)
+        self.assertEqual(first=res.status_code, second=HTTPStatus.FORBIDDEN)
 
     def test_should_return_bulletin_for_user_with_perm_manage_bulletins(self) -> None:
         """

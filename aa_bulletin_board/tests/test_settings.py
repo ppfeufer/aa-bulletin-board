@@ -26,7 +26,7 @@ class TestSettings(NoSocketsTestCase):
         :rtype:
         """
 
-        self.assertTrue(debug_enabled())
+        self.assertTrue(expr=debug_enabled())
 
     @override_settings(DEBUG=False)
     def test_debug_enabled_with_debug_false(self) -> None:
@@ -37,4 +37,4 @@ class TestSettings(NoSocketsTestCase):
         :rtype:
         """
 
-        self.assertFalse(debug_enabled())
+        self.assertFalse(expr=debug_enabled())

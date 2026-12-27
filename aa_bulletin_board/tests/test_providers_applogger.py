@@ -29,13 +29,16 @@ class TestAppLogger(NoSocketsTestCase):
         :rtype:
         """
 
-        logger = logging.getLogger("test_logger")
-        app_logger = AppLogger(logger)
+        logger = logging.getLogger(name="test_logger")
+        app_logger = AppLogger(my_logger=logger)
 
-        with self.assertLogs("test_logger", level="INFO") as log:
+        with self.assertLogs(logger="test_logger", level="INFO") as log:
             app_logger.info("This is a test message")
 
-        self.assertIn(f"[{__title__}] This is a test message", log.output[0])
+        self.assertIn(
+            member=f"[{__title__}] This is a test message",
+            container=log.output[0],
+        )
 
     def test_handles_empty_message(self):
         """
@@ -45,13 +48,13 @@ class TestAppLogger(NoSocketsTestCase):
         :rtype:
         """
 
-        logger = logging.getLogger("test_logger")
-        app_logger = AppLogger(logger)
+        logger = logging.getLogger(name="test_logger")
+        app_logger = AppLogger(my_logger=logger)
 
-        with self.assertLogs("test_logger", level="INFO") as log:
+        with self.assertLogs(logger="test_logger", level="INFO") as log:
             app_logger.info("")
 
-        self.assertIn(f"[{__title__}] ", log.output[0])
+        self.assertIn(member=f"[{__title__}] ", container=log.output[0])
 
     def test_type_checking_block_imports_typing_names_when_enabled(self):
         """
@@ -71,10 +74,10 @@ class TestAppLogger(NoSocketsTestCase):
                 del sys.modules[module_name]
 
             typing.TYPE_CHECKING = True
-            mod = importlib.import_module(module_name)
+            mod = importlib.import_module(name=module_name)
 
-            self.assertTrue(hasattr(mod, "Any"))
-            self.assertTrue(hasattr(mod, "MutableMapping"))
+            self.assertTrue(expr=hasattr(mod, "Any"))
+            self.assertTrue(expr=hasattr(mod, "MutableMapping"))
         finally:
             typing.TYPE_CHECKING = orig_flag
             if orig_module is not None:
@@ -100,10 +103,10 @@ class TestAppLogger(NoSocketsTestCase):
                 del sys.modules[module_name]
 
             typing.TYPE_CHECKING = False
-            mod = importlib.import_module(module_name)
+            mod = importlib.import_module(name=module_name)
 
-            self.assertFalse(hasattr(mod, "Any"))
-            self.assertFalse(hasattr(mod, "MutableMapping"))
+            self.assertFalse(expr=hasattr(mod, "Any"))
+            self.assertFalse(expr=hasattr(mod, "MutableMapping"))
         finally:
             typing.TYPE_CHECKING = orig_flag
             if orig_module is not None:

@@ -24,7 +24,7 @@ from allianceauth.services.hooks import get_extension_logger
 from aa_bulletin_board.forms import Bulletin, BulletinForm
 from aa_bulletin_board.providers.applogger import AppLogger
 
-logger = AppLogger(get_extension_logger(name=__name__))
+logger = AppLogger(my_logger=get_extension_logger(name=__name__))
 
 if TYPE_CHECKING:
     # Django
@@ -33,7 +33,10 @@ if TYPE_CHECKING:
 
 
 @login_required
-@permission_required(perm="aa_bulletin_board.basic_access")
+@permission_required(
+    perm="aa_bulletin_board.basic_access",
+    raise_exception=True,
+)
 def dashboard(request: "WSGIRequest") -> "HttpResponse":
     """
     Index view
@@ -44,7 +47,7 @@ def dashboard(request: "WSGIRequest") -> "HttpResponse":
     :rtype:
     """
 
-    logger.debug(f"Dashboard opened by user: {request.user}")
+    logger.debug("Dashboard opened by user: %s", request.user)
 
     bulletins = (
         Bulletin.objects.prefetch_related(
@@ -64,7 +67,10 @@ def dashboard(request: "WSGIRequest") -> "HttpResponse":
 
 
 @login_required
-@permission_required(perm="aa_bulletin_board.manage_bulletins")
+@permission_required(
+    perm="aa_bulletin_board.manage_bulletins",
+    raise_exception=True,
+)
 def create_bulletin(request: "WSGIRequest") -> "HttpResponse":
     """
     Edit an existing bulletin
@@ -110,7 +116,9 @@ def create_bulletin(request: "WSGIRequest") -> "HttpResponse":
             )
 
             logger.debug(
-                f'Bulletin "{bulletin__title}" created by user: {request.user}'
+                'Bulletin "%s" created by user: %s',
+                bulletin__title,
+                request.user,
             )
 
             return redirect(to="aa_bulletin_board:view_bulletin", slug=bulletin.slug)
@@ -125,7 +133,10 @@ def create_bulletin(request: "WSGIRequest") -> "HttpResponse":
 
 
 @login_required
-@permission_required(perm="aa_bulletin_board.basic_access")
+@permission_required(
+    perm="aa_bulletin_board.basic_access",
+    raise_exception=True,
+)
 def view_bulletin(request: "WSGIRequest", slug: str) -> "HttpResponse":
     """
     View a bulletin
@@ -138,10 +149,14 @@ def view_bulletin(request: "WSGIRequest", slug: str) -> "HttpResponse":
     :rtype:
     """
 
-    logger.debug(f"User {request.user} is trying to view bulletin with slug: {slug}")
+    logger.debug(
+        "User %s is trying to view bulletin with slug: %s",
+        request.user,
+        slug,
+    )
 
     try:
-        bulletin: Bulletin = Bulletin.objects.user_has_access(request.user).get(
+        bulletin: Bulletin = Bulletin.objects.user_has_access(user=request.user).get(
             slug=slug
         )
         context = {"bulletin": bulletin, "slug": slug}
@@ -164,7 +179,10 @@ def view_bulletin(request: "WSGIRequest", slug: str) -> "HttpResponse":
 
 
 @login_required
-@permission_required(perm="aa_bulletin_board.manage_bulletins")
+@permission_required(
+    perm="aa_bulletin_board.manage_bulletins",
+    raise_exception=True,
+)
 def edit_bulletin(request: "WSGIRequest", slug: str) -> "HttpResponse":
     """
     Edit an existing bulletin
@@ -181,7 +199,9 @@ def edit_bulletin(request: "WSGIRequest", slug: str) -> "HttpResponse":
         bulletin: Bulletin = Bulletin.objects.get(slug=slug)
 
         logger.debug(
-            f"User {request.user} is trying to edit bulletin: {bulletin.title}"
+            "User %s is trying to edit bulletin: %s",
+            request.user,
+            bulletin.title,
         )
     except Bulletin.DoesNotExist:
         messages.warning(
@@ -219,7 +239,11 @@ def edit_bulletin(request: "WSGIRequest", slug: str) -> "HttpResponse":
                 ),
             )
 
-            logger.debug(f"User {request.user} has updated bulletin: {bulletin__title}")
+            logger.debug(
+                "User %s has updated bulletin: %s",
+                request.user,
+                bulletin__title,
+            )
 
             return redirect(to="aa_bulletin_board:view_bulletin", slug=bulletin.slug)
 
@@ -233,7 +257,10 @@ def edit_bulletin(request: "WSGIRequest", slug: str) -> "HttpResponse":
 
 
 @login_required
-@permission_required("aa_bulletin_board.manage_bulletins")
+@permission_required(
+    perm="aa_bulletin_board.manage_bulletins",
+    raise_exception=True,
+)
 def remove_bulletin(request: "WSGIRequest", slug: str) -> "HttpResponseRedirect":
     """
     Remove bulletin
@@ -258,7 +285,11 @@ def remove_bulletin(request: "WSGIRequest", slug: str) -> "HttpResponseRedirect"
 
         bulletin.delete()
 
-        logger.debug(f'Bulletin "{bulletin.title}" deleted by user {request.user}.')
+        logger.debug(
+            'Bulletin "%s" deleted by user %s.',
+            bulletin.title,
+            request.user,
+        )
     except Bulletin.DoesNotExist:
         messages.warning(
             request=request,

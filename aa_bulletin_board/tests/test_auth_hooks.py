@@ -79,8 +79,8 @@ class TestHooks(NoSocketsTestCase):
 
         response = self.client.get(path=reverse(viewname="authentication:dashboard"))
 
-        self.assertEqual(response.status_code, HTTPStatus.OK)
-        self.assertContains(response, self.html_menu, html=True)
+        self.assertEqual(first=response.status_code, second=HTTPStatus.OK)
+        self.assertContains(response=response, text=self.html_menu, html=True)
 
     def test_render_hook_fail(self) -> None:
         """
@@ -95,8 +95,8 @@ class TestHooks(NoSocketsTestCase):
 
         response = self.client.get(path=reverse(viewname="authentication:dashboard"))
 
-        self.assertEqual(response.status_code, HTTPStatus.OK)
-        self.assertNotContains(response, self.html_menu, html=True)
+        self.assertEqual(first=response.status_code, second=HTTPStatus.OK)
+        self.assertNotContains(response=response, text=self.html_menu, html=True)
 
     def test_type_checking_block_imports_wsgi_request_when_enabled(self):
         """
@@ -117,15 +117,17 @@ class TestHooks(NoSocketsTestCase):
                 # Django
                 import django.core.handlers.wsgi  # noqa: F401
             except Exception:
-                self.skipTest("Django WSGIRequest unavailable in this environment")
+                self.skipTest(
+                    reason="Django WSGIRequest unavailable in this environment"
+                )
 
             if module_name in sys.modules:
                 del sys.modules[module_name]
 
             typing.TYPE_CHECKING = True
-            mod = importlib.import_module(module_name)
+            mod = importlib.import_module(name=module_name)
 
-            self.assertTrue(hasattr(mod, "WSGIRequest"))
+            self.assertTrue(expr=hasattr(mod, "WSGIRequest"))
         finally:
             typing.TYPE_CHECKING = orig_flag
             if orig_module is not None:
@@ -151,9 +153,9 @@ class TestHooks(NoSocketsTestCase):
                 del sys.modules[module_name]
 
             typing.TYPE_CHECKING = False
-            mod = importlib.import_module(module_name)
+            mod = importlib.import_module(name=module_name)
 
-            self.assertFalse(hasattr(mod, "WSGIRequest"))
+            self.assertFalse(expr=hasattr(mod, "WSGIRequest"))
         finally:
             typing.TYPE_CHECKING = orig_flag
             if orig_module is not None:

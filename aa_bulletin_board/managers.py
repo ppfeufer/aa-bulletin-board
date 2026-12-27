@@ -25,7 +25,7 @@ class BulletinQuerySet(models.QuerySet):
         :rtype:
         """
 
-        # Forum managers always have access, so assign this permission wisely
+        # Bulletin managers always have access, so assign this permission wisely
         if user.has_perm(perm="aa_bulletin_board.manage_bulletins"):
             return self
 
