@@ -162,7 +162,7 @@ class TestBulletins(NoSocketsTestCase):
                 viewname="aa_bulletin_board:remove_bulletin", args=["foobarsson"]
             )
         )
-        messages = list(get_messages(response.wsgi_request))
+        messages = list(get_messages(request=response.wsgi_request))
 
         self.assertRaises(expected_exception=bulletin.DoesNotExist)
         self.assertEqual(first=len(messages), second=1)
@@ -326,13 +326,13 @@ class TestBulletins(NoSocketsTestCase):
 
         cleaned_message = string_cleanup(string=dirty_message)
 
-        self.assertNotIn("onerror", cleaned_message)
-        self.assertNotIn("onclick", cleaned_message)
-        self.assertNotIn("javascript:", cleaned_message)
-        self.assertNotIn("iframe", cleaned_message)
-        self.assertNotIn("svg", cleaned_message)
-        self.assertNotIn("style=", cleaned_message)
-        self.assertIn("Safe text", cleaned_message)
+        self.assertNotIn(member="onerror", container=cleaned_message)
+        self.assertNotIn(member="onclick", container=cleaned_message)
+        self.assertNotIn(member="javascript:", container=cleaned_message)
+        self.assertNotIn(member="iframe", container=cleaned_message)
+        self.assertNotIn(member="svg", container=cleaned_message)
+        self.assertNotIn(member="style=", container=cleaned_message)
+        self.assertIn(member="Safe text", container=cleaned_message)
 
     def test_type_checking_block_imports_wsgi_and_http_types_when_enabled(self) -> None:
         """
@@ -350,7 +350,7 @@ class TestBulletins(NoSocketsTestCase):
             from django.http import HttpResponse, HttpResponseRedirect  # noqa: F401
         except Exception:
             self.skipTest(
-                "Django request/response types unavailable in this environment"
+                reason="Django request/response types unavailable in this environment"
             )
 
         module_name = "aa_bulletin_board.views"
@@ -367,11 +367,11 @@ class TestBulletins(NoSocketsTestCase):
             proxy.TYPE_CHECKING = True
             sys.modules["typing"] = proxy
 
-            mod = importlib.import_module(module_name)
+            mod = importlib.import_module(name=module_name)
 
-            self.assertTrue(hasattr(mod, "WSGIRequest"))
-            self.assertTrue(hasattr(mod, "HttpResponse"))
-            self.assertTrue(hasattr(mod, "HttpResponseRedirect"))
+            self.assertTrue(expr=hasattr(mod, "WSGIRequest"))
+            self.assertTrue(expr=hasattr(mod, "HttpResponse"))
+            self.assertTrue(expr=hasattr(mod, "HttpResponseRedirect"))
         finally:
             if orig_typing is not None:
                 sys.modules["typing"] = orig_typing
@@ -407,11 +407,11 @@ class TestBulletins(NoSocketsTestCase):
             proxy.TYPE_CHECKING = False
             sys.modules["typing"] = proxy
 
-            mod = importlib.import_module(module_name)
+            mod = importlib.import_module(name=module_name)
 
-            self.assertFalse(hasattr(mod, "WSGIRequest"))
-            self.assertFalse(hasattr(mod, "HttpResponse"))
-            self.assertFalse(hasattr(mod, "HttpResponseRedirect"))
+            self.assertFalse(expr=hasattr(mod, "WSGIRequest"))
+            self.assertFalse(expr=hasattr(mod, "HttpResponse"))
+            self.assertFalse(expr=hasattr(mod, "HttpResponseRedirect"))
         finally:
             if orig_typing is not None:
                 sys.modules["typing"] = orig_typing

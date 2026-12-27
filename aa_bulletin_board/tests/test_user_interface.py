@@ -208,7 +208,7 @@ class TestBulletinUI(WebTest):
         # Django's CSRF validation when running under webtest.
         try:
             csrf_token = form["csrfmiddlewaretoken"].value
-            self.app.set_cookie("csrftoken", csrf_token)
+            self.app.set_cookie(name="csrftoken", value=csrf_token)
         except Exception:
             # If the token is not present for some reason, let the submit fail
             # so the test surface shows the real error.
@@ -259,7 +259,7 @@ class TestBulletinUI(WebTest):
         # Django's CSRF validation when running under webtest.
         try:
             csrf_token = form["csrfmiddlewaretoken"].value
-            self.app.set_cookie("csrftoken", csrf_token)
+            self.app.set_cookie(name="csrftoken", value=csrf_token)
         except Exception:
             # If the token is not present for some reason, let the submit fail
             # so the test surface shows the real error.
@@ -295,7 +295,7 @@ class TestBulletinUI(WebTest):
         # Django's CSRF validation when running under webtest.
         try:
             csrf_token = form["csrfmiddlewaretoken"].value
-            self.app.set_cookie("csrftoken", csrf_token)
+            self.app.set_cookie(name="csrftoken", value=csrf_token)
         except Exception:
             # If the token is not present for some reason, let the submit fail
             # so the test surface shows the real error.
@@ -345,7 +345,7 @@ class TestBulletinUI(WebTest):
         # Django's CSRF validation when running under webtest.
         try:
             csrf_token = form["csrfmiddlewaretoken"].value
-            self.app.set_cookie("csrftoken", csrf_token)
+            self.app.set_cookie(name="csrftoken", value=csrf_token)
         except Exception:
             # If the token is not present for some reason, let the submit fail
             # so the test surface shows the real error.
