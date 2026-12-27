@@ -18,18 +18,18 @@ from django.urls import reverse
 # Alliance Auth
 from allianceauth.authentication.models import User
 from allianceauth.groupmanagement.models import Group
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Bulletin Board
 from aa_bulletin_board.forms import BulletinForm
 from aa_bulletin_board.helper.string import string_cleanup
 from aa_bulletin_board.models import Bulletin, get_sentinel_user
-from aa_bulletin_board.tests import BaseTestCase
 from aa_bulletin_board.tests.utils import create_fake_user, random_id
 
 fake = Faker()
 
 
-class TestGetSentinelUser(BaseTestCase):
+class TestGetSentinelUser(NoSocketsTestCase):
     """
     Tests for the sentinel user
     """
@@ -66,7 +66,7 @@ class TestGetSentinelUser(BaseTestCase):
         self.assertEqual(first=user.username, second="deleted")
 
 
-class TestBulletins(BaseTestCase):
+class TestBulletins(NoSocketsTestCase):
     """
     Test Bulletins
     """

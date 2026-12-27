@@ -4,6 +4,7 @@ Test for aa_bulletin_board.forms
 
 # Alliance Auth
 from allianceauth.groupmanagement.models import Group
+from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Bulletin Board
 from aa_bulletin_board.forms import (
@@ -11,10 +12,9 @@ from aa_bulletin_board.forms import (
     SpecialModelChoiceIterator,
     SpecialModelMultipleChoiceField,
 )
-from aa_bulletin_board.tests import BaseTestCase
 
 
-class TestSpecialModelChoiceIterator(BaseTestCase):
+class TestSpecialModelChoiceIterator(NoSocketsTestCase):
     """
     Tests for SpecialModelChoiceIterator
     """
@@ -147,7 +147,7 @@ class TestSpecialModelChoiceIterator(BaseTestCase):
                 sys.modules.pop(module_name, None)
 
 
-class TestSpecialModelMultipleChoiceField(BaseTestCase):
+class TestSpecialModelMultipleChoiceField(NoSocketsTestCase):
     """
     Tests for SpecialModelMultipleChoiceField
     """
@@ -197,7 +197,7 @@ class TestSpecialModelMultipleChoiceField(BaseTestCase):
         self.assertEqual(list(field.widget.choices), [])
 
 
-class TestBulletinForm(BaseTestCase):
+class TestBulletinForm(NoSocketsTestCase):
     """
     Tests for BulletinForm
     """
