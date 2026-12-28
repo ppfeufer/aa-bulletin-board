@@ -12,41 +12,68 @@ from http import HTTPStatus
 from django.urls import reverse
 
 # Alliance Auth
+from allianceauth.tests.auth_utils import AuthUtils
 from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Bulletin Board
-from aa_bulletin_board.tests.utils import create_fake_user, random_id
+from aa_bulletin_board.tests import random_id
 
 
-class TestHooks(NoSocketsTestCase):
+class TestAaBulletinBoardMenuItemRender(NoSocketsTestCase):
     """
     Test the app hook into allianceauth
     """
 
-    @classmethod
-    def setUpClass(cls) -> None:
+    def setUp(self) -> None:
         """
-        Set up groups and users
+        Setup test parameters.
 
         :return:
-        :rtype:
         """
 
-        super().setUpClass()
+        super().setUp()
 
         # User cannot access bulletins
-        cls.user_without_access = create_fake_user(
-            character_id=random_id(), character_name="Peter Parker"
+        self.user_without_access = AuthUtils.create_user(
+            username="William Riker",
+            disconnect_signals=True,
+        )
+        AuthUtils.add_main_character_2(
+            user=self.user_without_access,
+            name="William Riker",
+            character_id=random_id(),
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
         )
 
         # User can access bulletins
-        cls.user_with_basic_access = create_fake_user(
+        self.user_with_basic_access = AuthUtils.create_user(
+            username="Jean-Luc Picard",
+            disconnect_signals=True,
+        )
+        AuthUtils.add_main_character_2(
+            user=self.user_with_basic_access,
+            name="Jean-Luc Picard",
             character_id=random_id(),
-            character_name="Bruce Wayne",
-            permissions=["aa_bulletin_board.basic_access"],
+            corp_id=2001,
+            corp_name="Starfleet Command",
+            corp_ticker="SFC",
+            alliance_id=3001,
+            alliance_name="United Federation of Planets",
+            disconnect_signals=True,
+        )
+        self.user_with_basic_access = AuthUtils.add_permissions_to_user(
+            perms=[
+                AuthUtils.get_permission_by_name(perm="aa_bulletin_board.basic_access")
+            ],
+            user=self.user_with_basic_access,
         )
 
-        cls.html_menu = f"""
+        self.html_menu = f"""
             <li class="d-flex flex-wrap m-2 p-2 pt-0 pb-0 mt-0 mb-0 me-0 pe-0">
                 <i class="nav-link fa-solid fa-clipboard-list fa-fw align-self-center me-3 "></i>
                 <a class="nav-link flex-fill align-self-center me-auto" href="{reverse(viewname='aa_bulletin_board:dashboard')}">

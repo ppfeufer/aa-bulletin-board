@@ -1,5 +1,5 @@
 """
-Test for the providers module.
+Tests for aa_bulletin_board.providers.applogger
 """
 
 # Standard Library
@@ -16,7 +16,7 @@ from aa_bulletin_board import __title__
 from aa_bulletin_board.providers.applogger import AppLogger
 
 
-class TestAppLogger(NoSocketsTestCase):
+class TestAppLoggerProcess(NoSocketsTestCase):
     """
     Test the AppLogger provider.
     """
@@ -29,14 +29,14 @@ class TestAppLogger(NoSocketsTestCase):
         :rtype:
         """
 
-        logger = logging.getLogger(name="test_logger")
+        logger = logging.getLogger(name="starfleet_logger")
         app_logger = AppLogger(my_logger=logger)
 
-        with self.assertLogs(logger="test_logger", level="INFO") as log:
-            app_logger.info("This is a test message")
+        with self.assertLogs(logger="starfleet_logger", level="INFO") as log:
+            app_logger.info("Starfleet systems operational")
 
         self.assertIn(
-            member=f"[{__title__}] This is a test message",
+            member=f"[{__title__}] Starfleet systems operational",
             container=log.output[0],
         )
 
@@ -48,10 +48,10 @@ class TestAppLogger(NoSocketsTestCase):
         :rtype:
         """
 
-        logger = logging.getLogger(name="test_logger")
+        logger = logging.getLogger(name="starfleet_logger")
         app_logger = AppLogger(my_logger=logger)
 
-        with self.assertLogs(logger="test_logger", level="INFO") as log:
+        with self.assertLogs(logger="starfleet_logger", level="INFO") as log:
             app_logger.info("")
 
         self.assertIn(member=f"[{__title__}] ", container=log.output[0])
