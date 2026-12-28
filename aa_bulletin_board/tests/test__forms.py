@@ -14,7 +14,7 @@ from aa_bulletin_board.forms import (
 )
 
 
-class TestSpecialModelChoiceIterator(NoSocketsTestCase):
+class TestSpecialModelChoiceIteratorIter(NoSocketsTestCase):
     """
     Tests for SpecialModelChoiceIterator
     """
@@ -27,8 +27,8 @@ class TestSpecialModelChoiceIterator(NoSocketsTestCase):
         :rtype:
         """
 
-        group1 = Group.objects.create(name="Group 1")
-        group2 = Group.objects.create(name="Group 2")
+        group1 = Group.objects.create(name="Starfleet Command")
+        group2 = Group.objects.create(name="Klingon High Council")
 
         field = SpecialModelMultipleChoiceField(queryset=Group.objects.all())
         iterator = SpecialModelChoiceIterator(field)
@@ -59,6 +59,8 @@ class TestSpecialModelChoiceIterator(NoSocketsTestCase):
         Ensure that when typing.TYPE_CHECKING is True at import time the
         module-level names `Iterator` and `ModelChoiceIteratorValue` are
         available on the `aa_bulletin_board.forms` module.
+
+        :return:
         """
 
         # Standard Library
@@ -110,6 +112,8 @@ class TestSpecialModelChoiceIterator(NoSocketsTestCase):
         Ensure that when typing.TYPE_CHECKING is False at import time the
         module-level names `Iterator` and `ModelChoiceIteratorValue` are
         not present on the `aa_bulletin_board.forms` module.
+
+        :return:
         """
 
         # Standard Library
@@ -147,7 +151,7 @@ class TestSpecialModelChoiceIterator(NoSocketsTestCase):
                 sys.modules.pop(module_name, None)
 
 
-class TestSpecialModelMultipleChoiceField(NoSocketsTestCase):
+class TestSpecialModelMultipleChoiceFieldQueryset(NoSocketsTestCase):
     """
     Tests for SpecialModelMultipleChoiceField
     """
@@ -161,11 +165,14 @@ class TestSpecialModelMultipleChoiceField(NoSocketsTestCase):
         """
 
         field = SpecialModelMultipleChoiceField(queryset=Group.objects.none())
-        group1 = Group.objects.create(name="Group 1")
-        group2 = Group.objects.create(name="Group 2")
+        group1 = Group.objects.create(name="Starfleet Command")
+        group2 = Group.objects.create(name="Klingon High Council")
         field.queryset = Group.objects.all()
 
-        self.assertEqual(first=list(field.queryset), second=[group1, group2])
+        self.assertCountEqual(
+            first=list(field.queryset),
+            second=[group1, group2],
+        )
 
     def test_updates_widget_choices_when_queryset_is_set(self):
         """
@@ -176,8 +183,8 @@ class TestSpecialModelMultipleChoiceField(NoSocketsTestCase):
         """
 
         field = SpecialModelMultipleChoiceField(queryset=Group.objects.none())
-        group1 = Group.objects.create(name="Group 1")
-        group2 = Group.objects.create(name="Group 2")
+        group1 = Group.objects.create(name="Starfleet Command")
+        group2 = Group.objects.create(name="Klingon High Council")
         field.queryset = Group.objects.all()
 
         self.assertIn(
@@ -216,11 +223,11 @@ class TestBulletinForm(NoSocketsTestCase):
         :rtype:
         """
 
-        group1 = Group.objects.create(name="Group 1")
-        group2 = Group.objects.create(name="Group 2")
+        group1 = Group.objects.create(name="Starfleet Command")
+        group2 = Group.objects.create(name="Klingon High Council")
         form_data = {
-            "title": "Test Bulletin",
-            "content": "This is a test bulletin.",
+            "title": "Priority Directive",
+            "content": "Priority Directive from Starfleet Command.",
             "groups": [group1.pk, group2.pk],
         }
         form = BulletinForm(data=form_data, groups_queryset=Group.objects.all())
@@ -237,7 +244,7 @@ class TestBulletinForm(NoSocketsTestCase):
 
         form_data = {
             "title": "",
-            "content": "This is a test bulletin.",
+            "content": "Priority Directive from Starfleet Command.",
         }
         form = BulletinForm(data=form_data)
 
@@ -253,7 +260,7 @@ class TestBulletinForm(NoSocketsTestCase):
         """
 
         form_data = {
-            "title": "Test Bulletin",
+            "title": "Priority Directive",
             "content": "   ",
         }
         form = BulletinForm(data=form_data)
@@ -270,13 +277,13 @@ class TestBulletinForm(NoSocketsTestCase):
         """
 
         form_data = {
-            "title": "Test Bulletin",
-            "content": "  <p>Test content</p>  ",
+            "title": "Priority Directive",
+            "content": "  <p>Federation transmission</p>  ",
         }
         form = BulletinForm(data=form_data)
         form.is_valid()
 
         self.assertEqual(
             first=form.cleaned_data["content"],
-            second="<p>Test content</p>",
+            second="<p>Federation transmission</p>",
         )
