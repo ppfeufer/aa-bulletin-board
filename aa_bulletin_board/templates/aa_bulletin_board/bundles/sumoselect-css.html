@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static "aa_bulletin_board/libs/sumoselect/3.4.9/sumoselect.min.css" %}
+{% with sumoselect_css="aa_bulletin_board/libs/sumoselect/3.4.9/sumoselect.min.css" %}
+    <link rel="stylesheet" href="{% static sumoselect_css %}"{% aa_sri sumoselect_css %}>
+{% endwith %}

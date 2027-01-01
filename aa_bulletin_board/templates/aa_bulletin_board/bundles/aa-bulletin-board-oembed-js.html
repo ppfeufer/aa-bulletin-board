@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static "aa_bulletin_board/javascript/aa-bulletin-board-oembed.min.js" %}
+{% with oembed_js="aa_bulletin_board/javascript/aa-bulletin-board-oembed.min.js" %}
+    <script src="{% static oembed_js %}"{% aa_sri oembed_js %}></script>
+{% endwith %}

@@ -11,7 +11,7 @@ from allianceauth.utils.testing import NoSocketsTestCase
 
 # AA Bulletin Board
 from aa_bulletin_board.models import Bulletin, get_sentinel_user
-from aa_bulletin_board.tests import random_id
+from aa_bulletin_board.tests.fixtures.randomise import random_id
 
 fake = Faker()
 

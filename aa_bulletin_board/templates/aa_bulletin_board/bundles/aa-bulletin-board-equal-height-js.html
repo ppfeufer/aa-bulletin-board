@@ -1,3 +1,5 @@
-{% load sri %}
+{% load aa_sri static %}
 
-{% sri_static "aa_bulletin_board/javascript/aa-bulletin-board-equal-height.min.js" %}
+{% with equal_height_js="aa_bulletin_board/javascript/aa-bulletin-board-equal-height.min.js" %}
+    <script src="{% static equal_height_js %}"{% aa_sri equal_height_js %}></script>
+{% endwith %}
