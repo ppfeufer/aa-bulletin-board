@@ -1,5 +1,5 @@
-{% load aa_bulletin_board static %}
+{% load aa_sri static %}
 
 {% with bulletin_board="aa_bulletin_board/css/aa-bulletin-board.min.css" %}
-    <link rel="stylesheet" href="{% static bulletin_board %}"{% bulletin_board_sri bulletin_board %}>
+    <link rel="stylesheet" href="{% static bulletin_board %}"{% aa_sri bulletin_board %}>
 {% endwith %}

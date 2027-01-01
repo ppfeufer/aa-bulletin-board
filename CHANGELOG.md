@@ -47,6 +47,10 @@ Section Order:
 
 - Stored XSS risk when saved bulletin content is displayed
 
+### Changed
+
+- Use AA template tag for Django SRI compatibility
+
 ## [3.2.3] - 2026-12-07
 
 ### Changed
